@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ 'First-time setup' if setup else 'Sign in' }} · BliphuB Hub</title>
+<link rel="icon" href="{{ url_for('static', filename='logo.png') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='hub.css') }}">
+</head>
+<body class="auth-body">
+<div class="auth-card">
+  <img class="auth-logo" src="{{ url_for('static', filename='logo.png') }}" alt="BliphuB">
+  {% if setup %}
+    <h1>Welcome to BliphuB Hub</h1>
+    <p class="muted">Create the owner account. Use your <strong>TEAM_SETUP_CODE</strong> (or the admin password from <code>.env</code>) as the setup code.</p>
+  {% elif join is defined and join == false %}
+    <h1>Invite unavailable</h1>
+    <p class="muted">{{ error }}</p>
+    <p><a class="btn btn-primary" href="{{ url_for('hub.login') }}">Go to sign in</a></p>
+  {% else %}
+    <h1>Sign in</h1>
+    <p class="muted">Private workspace for the BliphuB team.</p>
+  {% endif %}
+
+  {% if error and not (join is defined and join == false) %}
+    <div class="auth-error" role="alert">{{ error }}</div>
+  {% endif %}
+
+  {% if not (join is defined and join == false) %}
+  <form method="post" class="auth-form" autocomplete="on">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    {% if setup %}
+      <label>Setup code
+        <input name="code" type="password" required value="{{ form.get('code','') if form else '' }}">
+      </label>
+      <label>Your name
+        <input name="name" required maxlength="80" value="{{ form.get('name','') if form else '' }}">
+      </label>
+      <label>Username
+        <input name="username" required minlength="3" maxlength="32" pattern="[A-Za-z0-9_.\-]+"
+               value="{{ form.get('username','') if form else '' }}">
+      </label>
+      <label>Email <span class="muted">(optional)</span>
+        <input name="email" type="email" value="{{ form.get('email','') if form else '' }}">
+      </label>
+    {% else %}
+      <label>Username or email
+        <input name="login" required autofocus autocomplete="username">
+      </label>
+    {% endif %}
+
+    <label>Password
+      <input name="password" type="password" required
+             {% if not setup %}autocomplete="current-password"{% else %}minlength="8" autocomplete="new-password"{% endif %}>
+    </label>
+    {% if setup %}
+      <label>Confirm password
+        <input name="confirm" type="password" required minlength="8" autocomplete="new-password">
+      </label>
+    {% endif %}
+    <button class="btn btn-primary btn-block" type="submit">
+      {{ 'Create owner account' if setup else 'Sign in' }}
+    </button>
+  </form>
+  {% endif %}
+
+  {% if not setup %}
+    <p class="auth-foot muted">
+      New employee? Use the invite link your manager sent you.
+      Managers: open <a href="{{ url_for('admin') }}">the client team console</a> for client projects.
+    </p>
+  {% endif %}
+</div>
+</body>
+</html>

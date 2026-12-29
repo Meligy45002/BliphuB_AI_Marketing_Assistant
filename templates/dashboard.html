@@ -1,0 +1,86 @@
+{% extends "hub_base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<header class="hub-top">
+  <div>
+    <p class="eyebrow">Company workspace</p>
+    <h1>Good to see you, {{ user['name'].split(' ')[0] }}</h1>
+    <p class="muted" id="dash-sub">Your day at a glance.</p>
+  </div>
+  <div class="top-actions">
+    <a class="btn btn-ghost" href="{{ url_for('hub.team') }}">Open team chat</a>
+    <a class="btn btn-primary" href="{{ url_for('hub.workspace') }}">✦ Ask BliphuB AI</a>
+  </div>
+</header>
+
+<section class="dash-grid">
+  <div class="card dash-ai">
+    <div class="card-head">
+      <h2>AI Workspace</h2>
+      <span class="pill pill-live" id="ai-count">0 models ready</span>
+    </div>
+    <p class="muted">One box for strategy, copy, designs and promo videos. It picks the best free model automatically.</p>
+    <div class="quick-row">
+      <a class="quick" href="{{ url_for('hub.workspace') }}?prompt=/design%20poster%20for%20a%20coffee%20shop%20offer">
+        <span>▧</span><div><strong>Design a poster</strong><small>AI image, ad-ready</small></div>
+      </a>
+      <a class="quick" href="{{ url_for('hub.workspace') }}?prompt=/video%20weekend%20offer%20promo">
+        <span>▶</span><div><strong>Make a promo video</strong><small>9:16 with voiceover</small></div>
+      </a>
+      <a class="quick" href="{{ url_for('hub.workspace') }}?prompt=/best%20marketing%20plan%20for%20next%20month">
+        <span>✦</span><div><strong>Ask the AI council</strong><small>Several models, one answer</small></div>
+      </a>
+      {% if is_manager %}
+      <a class="quick" href="{{ url_for('hub.ads') }}">
+        <span>▤</span><div><strong>Check Meta Ads</strong><small>Live spend &amp; advice</small></div>
+      </a>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h2>Your tasks</h2>
+      <a class="link-quiet" href="{{ url_for('hub.team') }}#tasks">View all</a>
+    </div>
+    <ul class="mini-list" id="dash-tasks"><li class="muted">Loading…</li></ul>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h2>Unread</h2>
+      <a class="link-quiet" href="{{ url_for('hub.team') }}">Open inbox</a>
+    </div>
+    <div class="stat-row" id="dash-unread">
+      <div class="stat"><strong id="unread-messages">0</strong><span>messages</span></div>
+      <div class="stat"><strong id="unread-tasks">0</strong><span>tasks</span></div>
+      <div class="stat"><strong id="unread-notifications">0</strong><span>alerts</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h2>Company announcements</h2>
+      <span class="pill" id="announce-count">0</span>
+    </div>
+    <ul class="mini-list" id="dash-announcements"><li class="muted">Loading…</li></ul>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h2>Setup health</h2>
+      <a class="link-quiet" href="{{ url_for('hub.connections') }}">Connections</a>
+    </div>
+    <ul class="health-list" id="dash-health"><li class="muted">Checking…</li></ul>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h2>Recent AI chats</h2>
+      <a class="link-quiet" href="{{ url_for('hub.workspace') }}">Open workspace</a>
+    </div>
+    <ul class="mini-list" id="dash-chats"><li class="muted">Loading…</li></ul>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='dashboard.js') }}"></script>{% endblock %}

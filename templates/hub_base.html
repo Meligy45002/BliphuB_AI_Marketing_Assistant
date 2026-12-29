@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}BliphuB Hub{% endblock %} · BliphuB</title>
+<link rel="icon" href="{{ url_for('static', filename='logo.png') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='hub.css') }}">
+<meta name="csrf" content="{{ csrf }}">
+</head>
+<body class="hub-body">
+<div class="hub-shell">
+  <aside class="hub-rail">
+    <div class="hub-brand">
+      <img src="{{ url_for('static', filename='logo.png') }}" alt="BliphuB">
+      <div>
+        <strong>BliphuB Hub</strong>
+        <span>Company workspace</span>
+      </div>
+    </div>
+
+    <nav class="hub-nav" aria-label="Main">
+      <a href="{{ url_for('hub.dashboard') }}" class="{{ 'active' if nav == 'dashboard' }}">
+        <span class="nav-ico">◎</span> Dashboard
+      </a>
+      <a href="{{ url_for('hub.workspace') }}" class="{{ 'active' if nav == 'workspace' }}">
+        <span class="nav-ico">✦</span> AI Workspace
+      </a>
+      <a href="{{ url_for('hub.team') }}" class="{{ 'active' if nav == 'team' }}">
+        <span class="nav-ico">◍</span> Team
+        <span class="nav-badge hidden" id="nav-unread-team">0</span>
+      </a>
+      {% if is_manager %}
+      <a href="{{ url_for('hub.ads') }}" class="{{ 'active' if nav == 'ads' }}">
+        <span class="nav-ico">▤</span> Meta Ads
+      </a>
+      {% endif %}
+      <a href="{{ url_for('hub.connections') }}" class="{{ 'active' if nav == 'connections' }}">
+        <span class="nav-ico">⚙</span> Connections
+      </a>
+    </nav>
+
+    <div class="hub-rail-foot">
+      <div class="rail-user">
+        <span class="avatar-sm">{{ user['name'][:1]|upper }}</span>
+        <div>
+          <strong>{{ user['name'] }}</strong>
+          <span>{{ user['title'] or user['role']|title }}</span>
+        </div>
+      </div>
+      <div class="rail-status" id="rail-status">
+        <span class="dot" id="status-ai" title="AI models"></span>
+        <span class="dot" id="status-meta" title="Meta Ads"></span>
+        <span class="dot" id="status-bot" title="Telegram"></span>
+        <span class="muted">connections</span>
+      </div>
+      <a class="rail-quiet" href="{{ url_for('index') }}">← Client portal</a>
+      <form method="post" action="{{ url_for('hub.logout') }}">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <button class="rail-quiet" type="submit">Sign out</button>
+      </form>
+    </div>
+  </aside>
+
+  <main class="hub-main">
+    {% block content %}{% endblock %}
+  </main>
+</div>
+<div id="toasts" class="toasts"></div>
+<script src="{{ url_for('static', filename='common.js') }}"></script>
+<script src="{{ url_for('static', filename='hub.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

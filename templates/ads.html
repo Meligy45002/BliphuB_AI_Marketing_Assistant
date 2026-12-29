@@ -1,0 +1,97 @@
+{% extends "hub_base.html" %}
+{% block title %}Meta Ads{% endblock %}
+{% block content %}
+<header class="hub-top">
+  <div>
+    <p class="eyebrow">Meta Ads</p>
+    <h1>Ads command centre</h1>
+    <p class="muted" id="ads-account">Loading account…</p>
+  </div>
+  <div class="top-actions">
+    <select id="ads-preset">
+      <option value="today">Today</option>
+      <option value="yesterday">Yesterday</option>
+      <option value="last_3d">Last 3 days</option>
+      <option value="last_7d" selected>Last 7 days</option>
+      <option value="last_14d">Last 14 days</option>
+      <option value="last_30d">Last 30 days</option>
+      <option value="this_month">This month</option>
+      <option value="last_month">Last month</option>
+    </select>
+    <button class="btn btn-ghost btn-sm" id="ads-refresh" type="button">Refresh</button>
+  </div>
+</header>
+
+<div class="connect-banner hidden" id="ads-connect">
+  <strong>Meta Ads isn't connected yet.</strong>
+  <span>Add your access token and ad account ID in Connections. Everything below works once connected; drafts are always created paused.</span>
+  <a class="btn btn-primary btn-sm" href="{{ url_for('hub.connections') }}">Open Connections</a>
+</div>
+
+<section class="metric-grid" id="ads-metrics">
+  <div class="metric"><span>Spend</span><strong id="m-spend">—</strong><small id="m-spend-cur"></small></div>
+  <div class="metric"><span>Results</span><strong id="m-results">—</strong><small id="m-results-label"></small></div>
+  <div class="metric"><span>CTR</span><strong id="m-ctr">—</strong><small>link click rate</small></div>
+  <div class="metric"><span>CPC</span><strong id="m-cpc">—</strong><small>cost per click</small></div>
+  <div class="metric"><span>CPM</span><strong id="m-cpm">—</strong><small>per 1,000 impressions</small></div>
+  <div class="metric"><span>ROAS</span><strong id="m-roas">—</strong><small>purchase value / spend</small></div>
+</section>
+
+<div class="ads-grid">
+  <div class="card span-2">
+    <div class="card-head">
+      <h2>Campaigns</h2>
+      <span class="muted" id="campaign-count"></span>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table" id="campaign-table">
+        <thead>
+          <tr><th>Campaign</th><th>Status</th><th>Budget</th><th>Spend</th><th>Results</th><th>CTR</th><th>CPC</th><th>ROAS</th><th></th></tr>
+        </thead>
+        <tbody><tr><td colspan="9" class="muted">Loading…</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2>AI strategist</h2><span class="pill pill-live">live data</span></div>
+    <p class="muted">Ask about performance, wasted spend, audiences or creative. The answer uses this account's real numbers.</p>
+    <div class="advice-log" id="advice-log"></div>
+    <form id="advice-form" class="advice-form">
+      <textarea id="advice-input" rows="2" placeholder="e.g. Why did cost per result rise this week?" maxlength="1500"></textarea>
+      <button class="btn btn-primary" type="submit">Ask</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2>New campaign draft</h2><span class="pill">always paused</span></div>
+    <p class="muted">Creates a paused campaign + ad set (and an ad if you add a Page ID and image). Review it in Ads Manager before publishing.</p>
+    <form id="draft-form" class="stack">
+      <label>Campaign name<input name="name" required maxlength="120" placeholder="Ramadan offer — traffic"></label>
+      <div class="form-row">
+        <label>Daily budget<input name="daily_budget" type="number" min="1" step="1" required placeholder="10"></label>
+        <label>Country<input name="country" maxlength="2" value="EG" placeholder="EG"></label>
+      </div>
+      <div class="form-row">
+        <label>Age from<input name="age_min" type="number" min="13" max="65" value="18"></label>
+        <label>Age to<input name="age_max" type="number" min="13" max="65" value="65"></label>
+      </div>
+      <label>Objective
+        <select name="objective">
+          <option value="OUTCOME_TRAFFIC">Traffic</option>
+          <option value="OUTCOME_AWARENESS">Awareness</option>
+          <option value="OUTCOME_ENGAGEMENT">Engagement</option>
+          <option value="OUTCOME_LEADS">Leads</option>
+          <option value="OUTCOME_SALES">Sales</option>
+        </select>
+      </label>
+      <label>Website link<input name="link_url" type="url" required placeholder="https://bliphub.com/offer"></label>
+      <label>Primary text<textarea name="primary_text" rows="3" maxlength="2000" placeholder="Offer, benefit, urgency…"></textarea></label>
+      <label>Headline<input name="headline" maxlength="200" placeholder="20% off this week"></label>
+      <label>Creative image <span class="muted">(JPG/PNG/WebP)</span><input name="image" type="file" accept=".jpg,.jpeg,.png,.webp"></label>
+      <button class="btn btn-teal" type="submit">Create paused draft</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='ads.js') }}"></script>{% endblock %}

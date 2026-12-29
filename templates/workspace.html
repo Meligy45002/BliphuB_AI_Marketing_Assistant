@@ -1,0 +1,87 @@
+{% extends "hub_base.html" %}
+{% block title %}AI Workspace{% endblock %}
+{% block content %}
+<header class="hub-top compact">
+  <div>
+    <p class="eyebrow">AI Workspace</p>
+    <h1>Ask once. Get the best answer.</h1>
+  </div>
+  <div class="top-actions">
+    <span class="pill pill-live" id="ai-ready">checking models…</span>
+    <button class="btn btn-ghost btn-sm" id="new-chat" type="button">+ New chat</button>
+  </div>
+</header>
+
+<section class="ws-layout">
+  <aside class="ws-side">
+    <div class="side-head">
+      <span>Conversations</span>
+      <button class="icon-btn tiny" id="new-chat-2" type="button" title="New chat">+</button>
+    </div>
+    <div class="thread-list" id="ai-threads"><p class="muted pad">Loading…</p></div>
+    <div class="ws-side-foot" id="ws-status"></div>
+  </aside>
+
+  <div class="ws-main">
+    <div class="ws-chat" id="ai-messages">
+      <div class="ws-empty" id="ws-empty">
+        <div class="ws-hero">✦</div>
+        <h2>What should we make today?</h2>
+        <p class="muted">Strategy, copy, analysis, a design, or a full promo video. BliphuB AI routes it to the best model you have connected — free models first.</p>
+        <div class="starter-grid">
+          <button class="starter" data-prompt="/design a bold poster for a 20% coffee discount, warm colours">
+            <strong>▧ Design</strong><span>Poster, social post, ad visual</span>
+          </button>
+          <button class="starter" data-prompt="/video a 15-second promo for our weekend offer, upbeat">
+            <strong>▶ Video</strong><span>Scenes, captions + voiceover</span>
+          </button>
+          <button class="starter" data-prompt="/best write a 30-day content plan for an Egyptian coffee brand">
+            <strong>✦ Council</strong><span>Several models, merged</span>
+          </button>
+          {% if is_manager %}
+          <button class="starter" data-prompt="/ads why is my cost per result increasing this week?">
+            <strong>▤ Meta Ads</strong><span>Advice from live numbers</span>
+          </button>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <div class="ws-attach-bar hidden" id="attach-bar"></div>
+
+    <form class="ws-composer" id="composer">
+      <div class="composer-modes" id="modes">
+        <button type="button" class="mode active" data-mode="auto">Auto</button>
+        <button type="button" class="mode" data-mode="text">Answer</button>
+        <button type="button" class="mode" data-mode="design">Design</button>
+        <button type="button" class="mode" data-mode="video">Video</button>
+        <button type="button" class="mode" data-mode="council">Council</button>
+        {% if is_manager %}<button type="button" class="mode" data-mode="ads">Ads</button>{% endif %}
+      </div>
+      <div class="composer-box">
+        <textarea id="ws-input" rows="1" placeholder="Ask anything, or use /design, /video, /best, /ads…" maxlength="8000"></textarea>
+        <div class="composer-tools">
+          <label class="tool-btn" title="Attach an image or video">
+            ＋<input type="file" id="ws-file" accept="image/*,video/*" multiple hidden>
+          </label>
+          <select id="ws-aspect" title="Output shape">
+            <option value="square">1:1 square</option>
+            <option value="portrait">9:16 portrait</option>
+            <option value="landscape">16:9 landscape</option>
+          </select>
+          <select id="ws-count" title="Design variations">
+            <option value="1">1 design</option>
+            <option value="2">2 designs</option>
+            <option value="3">3 designs</option>
+          </select>
+          <select id="ws-model" title="Choose a model (optional)"><option value="">Best model (auto)</option></select>
+          <span class="grow"></span>
+          <button class="btn btn-primary" id="ws-send" type="submit">Send ↵</button>
+        </div>
+      </div>
+      <p class="composer-hint muted">Enter sends · Shift+Enter for a new line · files stay private to you</p>
+    </form>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='workspace.js') }}"></script>{% endblock %}

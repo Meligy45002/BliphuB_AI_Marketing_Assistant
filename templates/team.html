@@ -1,0 +1,125 @@
+{% extends "hub_base.html" %}
+{% block title %}Team{% endblock %}
+{% block content %}
+<header class="hub-top">
+  <div>
+    <p class="eyebrow">Team</p>
+    <h1>Messages, tasks &amp; people</h1>
+  </div>
+  <div class="tabs-inline" id="team-tabs">
+    <button class="tab-pill active" data-view="chats">Chats</button>
+    <button class="tab-pill" data-view="tasks">Tasks <span class="badge" id="task-badge">0</span></button>
+    <button class="tab-pill" data-view="people">People</button>
+  </div>
+</header>
+
+<!-- ------------------------------------------------------------ chats -->
+<section class="team-layout" id="view-chats">
+  <aside class="team-side">
+    <div class="side-head">
+      <span>Conversations</span>
+      {% if is_manager %}<button class="icon-btn tiny" id="new-channel" type="button" title="New channel">+</button>{% endif %}
+    </div>
+    <input class="side-search" id="thread-search" placeholder="Search conversations" autocomplete="off">
+    <div class="thread-list" id="team-threads"><p class="muted pad">Loading…</p></div>
+  </aside>
+
+  <div class="team-chat">
+    <div class="chat-head" id="chat-head">
+      <div><h2 id="chat-title">Select a conversation</h2><p class="muted" id="chat-sub"></p></div>
+      <span class="pill" id="chat-kind"></span>
+    </div>
+    <div class="team-messages" id="team-messages">
+      <div class="empty">Choose a channel or a colleague to start.</div>
+    </div>
+    <div class="team-attach hidden" id="team-attach"></div>
+    <form class="team-composer" id="team-form">
+      <label class="tool-btn" title="Attach a file">＋
+        <input type="file" id="team-file" multiple hidden
+               accept=".jpg,.jpeg,.png,.gif,.webp,.mp4,.mov,.webm,.pdf,.doc,.docx,.xls,.xlsx,.txt,.csv,.zip,.ai,.psd,.fig,.sketch">
+      </label>
+      <textarea id="team-input" rows="1" placeholder="Write a message…" maxlength="8000" disabled></textarea>
+      <button class="btn btn-primary" id="team-send" type="submit" disabled>Send</button>
+    </form>
+    <p class="composer-hint muted" id="chat-hint">Managers post announcements in Company announcements. Everyone can talk in General.</p>
+  </div>
+</section>
+
+<!-- ------------------------------------------------------------ tasks -->
+<section class="hidden" id="view-tasks">
+  <div class="panel-grid">
+    <div class="card">
+      <div class="card-head"><h2>Tasks</h2><span class="pill" id="task-count">0 open</span></div>
+      <div class="filter-row" id="task-filters">
+        <button class="chip active" data-status="">All</button>
+        <button class="chip" data-status="todo">To do</button>
+        <button class="chip" data-status="in_progress">In progress</button>
+        <button class="chip" data-status="blocked">Blocked</button>
+        <button class="chip" data-status="done">Done</button>
+      </div>
+      <div class="task-list" id="task-list"><p class="muted pad">Loading…</p></div>
+    </div>
+
+    {% if is_manager %}
+    <div class="card">
+      <div class="card-head"><h2>Assign a task</h2></div>
+      <form id="task-form" class="stack">
+        <label>Title<input id="task-title" required maxlength="160" placeholder="e.g. Design Ramadan carousel"></label>
+        <label>Details<textarea id="task-details" rows="3" maxlength="4000" placeholder="What exactly is needed?"></textarea></label>
+        <div class="form-row">
+          <label>Assign to<select id="task-assignee" required></select></label>
+          <label>Priority
+            <select id="task-priority">
+              <option value="normal">Normal</option>
+              <option value="high">High</option>
+              <option value="urgent">Urgent</option>
+              <option value="low">Low</option>
+            </select>
+          </label>
+        </div>
+        <label>Due date<input id="task-due" type="date"></label>
+        <button class="btn btn-primary" type="submit">Create task</button>
+      </form>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- ----------------------------------------------------------- people -->
+<section class="hidden" id="view-people">
+  <div class="panel-grid">
+    <div class="card">
+      <div class="card-head"><h2>People</h2><span class="pill" id="people-count">0</span></div>
+      <div class="people-list" id="people-list"><p class="muted pad">Loading…</p></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>Invite a colleague</h2></div>
+      {% if is_manager %}
+        <p class="muted">Invite links create an account for this workspace only. Choose the role, then share the link.</p>
+        <div class="form-row">
+          <label>Role
+            <select id="invite-role">
+              <option value="employee">Employee</option>
+              {% if user['role'] == 'owner' %}<option value="manager">Manager</option>{% endif %}
+            </select>
+          </label>
+          <label>Valid for
+            <select id="invite-days">
+              <option value="3">3 days</option>
+              <option value="7" selected>7 days</option>
+              <option value="14">14 days</option>
+            </select>
+          </label>
+        </div>
+        <button class="btn btn-teal" id="invite-btn" type="button">Create invite link</button>
+        <div id="invite-result" class="invite-result hidden"></div>
+        <h3 class="subhead">Open invites</h3>
+        <div id="invite-list" class="mini-list"><p class="muted">Loading…</p></div>
+      {% else %}
+        <p class="muted">Ask a manager to invite new colleagues. You can message anyone in People.</p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='team.js') }}"></script>{% endblock %}

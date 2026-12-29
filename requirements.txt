@@ -1,0 +1,15 @@
+flask
+python-dotenv
+requests
+langchain-community
+langchain-text-splitters
+langchain-chroma
+langchain-core
+chromadb
+Pillow
+pypdf
+python-docx
+# Company hub: free AI voiceover for promo videos (small package).
+edge-tts
+# Optional, only to index videos/audio (free, local speech-to-text):
+# faster-whisper

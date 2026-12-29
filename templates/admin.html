@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BliphuB · Team Console</title>
+<link rel="icon" href="{{ url_for('static', filename='logo.png') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="admin-top">
+    <img src="{{ url_for('static', filename='logo.png') }}" alt="BliphuB">
+    <h1>Team Console</h1>
+    <nav class="tabs">
+      <button class="tab active" data-tab="projects">Client projects <span id="count-projects" class="badge">0</span></button>
+      <button class="tab" data-tab="kb">Knowledge base</button>
+      <a class="tab" href="{{ url_for('hub.dashboard') }}" style="text-decoration:none; align-self:center;">Company hub →</a>
+    </nav>
+  </header>
+
+  <section id="view-projects" class="admin-body">
+    <div id="admin-list" class="admin-list"></div>
+    <div id="admin-detail" class="admin-detail">
+      <div class="empty">Select a project to review its brief, files and update requests.</div>
+    </div>
+  </section>
+
+  <section id="view-kb" class="admin-body hidden">
+    <div class="admin-detail">
+      <div class="card narrow">
+        <div class="card-head"><h2>Knowledge base</h2></div>
+        <p class="card-sub">Company files (text, PDF, Word, images, videos) the assistant uses to answer client questions about services, pricing and process. Rebuild the index after any change.</p>
+        <ul id="doc-list" class="doc-list"></ul>
+        <p id="doc-empty" class="empty hidden">No documents yet.</p>
+        <div class="kb-actions">
+          <label class="btn btn-teal">+ Add documents<input type="file" id="kb-input" multiple accept=".txt,.md,.pdf,.docx,.jpg,.jpeg,.png,.webp,.mp4,.mov,.webm,.m4v,.mp3,.wav" hidden></label>
+          <button id="rebuild-btn" class="btn btn-primary" type="button">Rebuild index</button>
+          <button id="wipe-btn" class="btn btn-danger-ghost" type="button">Clear all data</button>
+        </div>
+        <div id="kb-status" class="status-line"></div>
+      </div>
+    </div>
+  </section>
+
+<script src="{{ url_for('static', filename='common.js') }}"></script>
+<script src="{{ url_for('static', filename='admin.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BliphuB · Client Portal</title>
+<link rel="icon" href="{{ url_for('static', filename='logo.png') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="shell">
+
+  <aside class="rail">
+    <div class="rail-logo">
+      <img src="{{ url_for('static', filename='logo.png') }}" alt="BliphuB">
+    </div>
+
+    <div class="rail-card">
+      <div class="eyebrow">Your project</div>
+      <div id="rail-title" class="rail-title">New project</div>
+      <div class="rail-meta">
+        <span id="rail-ref"></span>
+        <span id="rail-status"></span>
+      </div>
+    </div>
+
+    <div class="rail-section">
+      <div class="eyebrow">Progress</div>
+      <ul id="checklist" class="checklist"></ul>
+    </div>
+
+    <div class="rail-foot">
+      <button id="new-project" class="rail-link" type="button">+ Start a new project</button>
+    </div>
+  </aside>
+
+  <main class="stage">
+    <header class="topbar">
+      <div>
+        <h1>Project workspace</h1>
+        <p>Share your brief, upload your assets and request design updates.</p>
+      </div>
+      <button id="submit-btn" class="btn btn-primary" type="button">Submit to team</button>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="chat" role="tab">Assistant</button>
+      <button class="tab" data-tab="brief" role="tab">Project brief</button>
+      <button class="tab" data-tab="files" role="tab">Files <span id="count-files" class="badge">0</span></button>
+      <button class="tab" data-tab="updates" role="tab">Design updates <span id="count-updates" class="badge">0</span></button>
+    </nav>
+
+    <!-- Assistant -->
+    <section id="panel-chat" class="panel active">
+      <div id="chat-wrap" class="chat-wrap">
+        <div class="drop-overlay">Drop images or videos to attach<small>JPG, PNG, GIF, WebP, MP4, MOV, WebM</small></div>
+        <div id="messages" class="messages"></div>
+        <div id="chips" class="chips"></div>
+        <div id="pending" class="pending"></div>
+        <form id="chat-form" class="composer">
+          <button type="button" id="attach-btn" class="icon-btn" title="Attach images or videos" aria-label="Attach images or videos">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.4 11.1l-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg>
+          </button>
+          <textarea id="question-input" rows="1" dir="auto" placeholder="Describe your project or attach images and videos…"></textarea>
+          <button type="submit" id="send-btn" class="btn btn-primary">Send</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Brief -->
+    <section id="panel-brief" class="panel scroll">
+      <div class="card narrow">
+        <div class="card-head">
+          <h2>Project brief</h2>
+          <span id="save-state" class="muted"></span>
+        </div>
+        <p class="card-sub">The assistant fills this in as you chat. You can edit anything here; changes save automatically. Fields marked * are required to submit.</p>
+        <form id="brief-form" class="form-grid" autocomplete="off"></form>
+      </div>
+    </section>
+
+    <!-- Files -->
+    <section id="panel-files" class="panel scroll">
+      <div class="card">
+        <div class="card-head"><h2>Images &amp; videos</h2></div>
+        <p class="card-sub">Upload logos, references, current designs or raw footage. Tell the assistant what each file is for in the chat.</p>
+        <div id="dropzone" class="dropzone" tabindex="0" role="button">
+          <strong>Click to upload or drag files here</strong>
+          <span id="dz-hint">Images (JPG, PNG, GIF, WebP) and videos (MP4, MOV, WebM)</span>
+        </div>
+        <div id="file-grid" class="file-grid"></div>
+      </div>
+    </section>
+
+    <!-- Design updates -->
+    <section id="panel-updates" class="panel scroll">
+      <div class="two-col">
+        <div class="card">
+          <div class="card-head"><h2>Request a design update</h2></div>
+          <p class="card-sub">Pick the design you want changed and describe exactly what should be different.</p>
+          <form id="update-form" class="stack">
+            <div class="field">
+              <label for="upd-related">Which design or file?</label>
+              <select id="upd-related"></select>
+            </div>
+            <div class="field">
+              <label for="upd-text">What should be updated? <span class="req">*</span></label>
+              <textarea id="upd-text" dir="auto" placeholder="e.g. Make the logo larger, change the background to dark purple, and use the font from my reference image."></textarea>
+            </div>
+            <div class="field">
+              <label>Reference images or videos (optional)</label>
+              <div>
+                <button type="button" id="upd-attach" class="btn btn-ghost btn-sm">+ Add references</button>
+                <input type="file" id="upd-file-input" multiple accept="image/*,video/*" hidden>
+              </div>
+              <div id="upd-pending" class="sub-chips"></div>
+            </div>
+            <button type="submit" id="upd-submit" class="btn btn-primary">Send update request</button>
+          </form>
+        </div>
+
+        <div>
+          <h3 class="section-title">Your update requests</h3>
+          <div id="rev-list" class="stack"></div>
+          <h3 class="section-title" style="margin-top:22px">Delivered designs</h3>
+          <div id="deliv-list" class="file-grid" style="margin-top:0"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<input type="file" id="file-input" multiple accept="image/*,video/*" hidden>
+<input type="file" id="files-tab-input" multiple accept="image/*,video/*" hidden>
+
+<script src="{{ url_for('static', filename='common.js') }}"></script>
+<script src="{{ url_for('static', filename='portal.js') }}"></script>
+</body>
+</html>

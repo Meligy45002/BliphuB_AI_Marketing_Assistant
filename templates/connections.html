@@ -1,0 +1,96 @@
+{% extends "hub_base.html" %}
+{% block title %}Connections{% endblock %}
+{% block content %}
+<header class="hub-top">
+  <div>
+    <p class="eyebrow">Connections</p>
+    <h1>Accounts, keys &amp; channels</h1>
+    <p class="muted">Connect free AI models, Telegram and Meta Ads. Keys are stored in your local <code>.env</code>.</p>
+  </div>
+</header>
+
+<div class="conn-grid">
+  <div class="card">
+    <div class="card-head"><h2>Your profile</h2></div>
+    <form id="profile-form" class="stack">
+      <label>Name<input id="profile-name" value="{{ user['name'] }}" maxlength="80"></label>
+      <label>Job title<input id="profile-title" value="{{ user['title'] }}" maxlength="80" placeholder="e.g. Art Director"></label>
+      <label>Email<input id="profile-email" type="email" value="{{ user['email'] }}" maxlength="120"></label>
+      <button class="btn btn-primary" type="submit">Save profile</button>
+    </form>
+    <hr class="hr">
+    <form id="password-form" class="stack">
+      <h3 class="subhead">Change password</h3>
+      <label>Current password<input id="pw-current" type="password" autocomplete="current-password"></label>
+      <div class="form-row">
+        <label>New password<input id="pw-new" type="password" minlength="8" autocomplete="new-password"></label>
+        <label>Confirm<input id="pw-confirm" type="password" minlength="8" autocomplete="new-password"></label>
+      </div>
+      <button class="btn btn-ghost" type="submit">Update password</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2>Telegram (free mobile access)</h2><span class="pill" id="tg-pill">checking</span></div>
+    <p class="muted">Use the same AI workspace from your phone, and get task/message notifications.</p>
+    <div id="tg-body"><p class="muted">Loading…</p></div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2>System status</h2></div>
+    <ul class="health-list" id="conn-health"><li class="muted">Checking…</li></ul>
+  </div>
+
+  {% if is_manager %}
+  <div class="card span-2">
+    <div class="card-head">
+      <h2>AI models &amp; integrations</h2>
+      <div class="top-actions">
+        <button class="btn btn-ghost btn-sm" id="test-ai" type="button">Test AI</button>
+        <button class="btn btn-ghost btn-sm" id="test-meta" type="button">Test Meta</button>
+        <button class="btn btn-ghost btn-sm" id="test-telegram" type="button">Test Telegram</button>
+      </div>
+    </div>
+    <p class="muted">Free providers are used first. Paid models stay off unless you allow them below. Keys never leave this computer.</p>
+    <div id="provider-status" class="provider-grid"><p class="muted">Loading…</p></div>
+    <div id="test-result" class="status-line"></div>
+  </div>
+
+  <div class="card span-2">
+    <div class="card-head"><h2>Settings</h2><span class="muted">saved to .env</span></div>
+    <form id="settings-form">
+      <div id="settings-groups"><p class="muted">Loading…</p></div>
+      <div class="settings-actions">
+        <button class="btn btn-primary" type="submit">Save settings</button>
+        <span class="muted" id="settings-note"></span>
+      </div>
+    </form>
+  </div>
+
+  <div class="card span-2">
+    <div class="card-head"><h2>Team accounts</h2><span class="pill" id="accounts-count">0</span></div>
+    <div class="table-wrap">
+      <table class="data-table" id="accounts-table">
+        <thead><tr><th>Name</th><th>Username</th><th>Role</th><th>Telegram</th><th>Status</th><th></th></tr></thead>
+        <tbody><tr><td colspan="6" class="muted">Loading…</td></tr></tbody>
+      </table>
+    </div>
+    <h3 class="subhead">Create an account directly</h3>
+    <form id="account-form" class="form-row">
+      <label>Name<input id="acc-name" required maxlength="80"></label>
+      <label>Username<input id="acc-username" required minlength="3" maxlength="32" pattern="[A-Za-z0-9_.\-]+"></label>
+      <label>Role
+        <select id="acc-role">
+          <option value="employee">Employee</option>
+          {% if user['role'] == 'owner' %}<option value="manager">Manager</option>{% endif %}
+        </select>
+      </label>
+      <label>Password <span class="muted">(blank = generate)</span><input id="acc-password" type="text" minlength="8"></label>
+      <button class="btn btn-teal" type="submit">Create account</button>
+    </form>
+    <div id="account-result" class="status-line"></div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='connections.js') }}"></script>{% endblock %}

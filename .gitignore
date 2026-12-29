@@ -1,0 +1,35 @@
+# --- Secrets & local configuration ---
+.env
+.env.*
+!.env.example
+
+# --- Runtime data (client projects, uploads, SQLite DB, generated media) ---
+data/
+db/
+docs/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Virtual environments ---
+venv/
+.venv/
+env/
+ENV/
+
+# --- Editors / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- Logs & temporary files ---
+*.log
+*.tmp
+tmp/
