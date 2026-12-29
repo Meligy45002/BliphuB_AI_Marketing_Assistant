@@ -1,5 +1,7 @@
 # BliphuB — AI Marketing & Client Operations Platform
 
+[Project page](https://meligy45002.github.io/BliphuB_AI_Marketing_Assistant/) · [Operator guide](COMPANY_HUB.md)
+
 A self-hosted Flask workspace that brings **client project intake, a team console, an internal company hub, and a multi-provider AI workspace** together in one application. It is built around a free-first AI router (cloud free tiers or local Ollama) and human-in-the-loop controls for anything that touches ad spend or client deliverables.
 
 > **Status:** working application — the client portal, team console and Company Hub described below are implemented in this repository. See [`COMPANY_HUB.md`](COMPANY_HUB.md) for the full operator guide and known limits.
@@ -249,4 +251,4 @@ The smoke test runs against a temporary SQLite database and temporary upload fol
 
 ## License
 
-No license has been chosen yet. Unless a license is added, all rights are reserved by the author.
+Released under the [MIT License](LICENSE).
